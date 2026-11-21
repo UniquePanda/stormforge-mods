@@ -1,0 +1,21 @@
+# Claude Code files (kept local, never published)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Research notes (kept local, never published)
+NOTES.md
+/docs/
+
+# Local workspace content (not part of this repo)
+/stormforge
+/decompiled/
+/backups/
+/bepinex-pack/
+
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
