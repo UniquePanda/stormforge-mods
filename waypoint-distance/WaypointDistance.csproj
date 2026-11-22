@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>WaypointDistance</AssemblyName>
+    <RootNamespace>WaypointDistance</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>embedded</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!--
+    Game folder. Override with: dotnet build -p:StormforgeDir=/path/to/Stormforge
+    Default: the workspace symlink ../stormforge, else the default Steam install path (WSL).
+  -->
+  <PropertyGroup>
+    <StormforgeDir Condition="'$(StormforgeDir)' == '' And Exists('$(MSBuildThisFileDirectory)../stormforge/BepInEx')">$(MSBuildThisFileDirectory)../stormforge</StormforgeDir>
+    <StormforgeDir Condition="'$(StormforgeDir)' == ''">/mnt/c/Program Files (x86)/Steam/steamapps/common/Stormforge</StormforgeDir>
+    <BepInExDir>$(StormforgeDir)/BepInEx</BepInExDir>
+    <PluginDeployDir>$(BepInExDir)/plugins/WaypointDistance</PluginDeployDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(BepInExDir)/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/interop/*.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExDir)/core/BepInEx.Core.dll')"
+           Text="BepInEx not found in '$(StormforgeDir)'. Set -p:StormforgeDir=... to the Stormforge game folder." />
+  </Target>
+
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDeployDir)" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(PluginDeployDir)" />
+  </Target>
+
+</Project>
