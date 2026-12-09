@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the release ZIP of Minimap Distances.
-# Needs a game folder with the BepInEx pack installed and started once (interop assemblies);
-# set STORMFORGE_DIR if it is not found automatically.
+# Needs a game folder with the BepInEx pack installed and started once (interop assemblies); set STORMFORGE_DIR if it
+# is not found automatically.
 # Output: dist/MinimapDistances-<version>.zip (extract into the game folder, next to Stormforge.exe)
 set -euo pipefail
 

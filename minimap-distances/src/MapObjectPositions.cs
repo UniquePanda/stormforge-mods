@@ -6,10 +6,9 @@ using RobotoGames.Parity.Engine;
 namespace MinimapDistances;
 
 /// <summary>
-/// Looks up world positions of map objects (markers, waypoints, pings, POIs).
-/// Map objects have no transform component; their position lives in SharedMapObjectPositionComponent
-/// (position = XZ as Vector2Float, positionY = height, 0 for waypoints/pings placed on the map).
-/// The generic ParityGameObject.GetComponent&lt;T&gt; returns null under Il2CppInterop,
+/// Looks up world positions of map objects (markers, waypoints, pings, POIs). Map objects have no transform component;
+/// their position lives in SharedMapObjectPositionComponent (position = XZ as Vector2Float, positionY = height, 0 for
+/// waypoints/pings placed on the map). The generic ParityGameObject.GetComponent{T} returns null under Il2CppInterop,
 /// so the component list is scanned and the result cached per map object.
 /// </summary>
 internal static class MapObjectPositions
@@ -37,8 +36,8 @@ internal static class MapObjectPositions
     }
 
     /// <summary>
-    /// World XZ position and height. Returns false if unknown; a persisted waypoint reports (0, 0)
-    /// for a short time after loading a world.
+    /// World XZ position and height. Returns false if unknown; a persisted waypoint reports (0, 0) for a short time
+    /// after loading a world.
     /// </summary>
     public static bool TryGet(ClientMapObjectComponent mapObject, out float x, out float y, out float z)
     {

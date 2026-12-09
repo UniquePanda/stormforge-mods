@@ -12,9 +12,9 @@ namespace MinimapDistances;
 
 /// <summary>
 /// Shows the distance to the player next to minimap icons (by default only waypoints and pings).
-/// Hooked into WorldMapIconHelper.RefreshAvatarIconAndCameraCone, which runs every frame and
-/// receives the player position. Labels are children of the icon GameObjects, so they follow the
-/// icon when the game reparents it to the minimap edge. Read-only: never touches game state.
+/// Hooked into WorldMapIconHelper.RefreshAvatarIconAndCameraCone, which runs every frame and receives the player
+/// position. Labels are children of the icon GameObjects, so they follow the icon when the game reparents it to the
+/// minimap edge. Read-only: never touches game state.
 /// </summary>
 [HarmonyPatch(typeof(WorldMapIconHelper))]
 internal static class DistanceLabels
@@ -22,7 +22,7 @@ internal static class DistanceLabels
     private const string LabelName = "MinimapDistancesLabel";
     private const int MaxErrorLogs = 10;
     private const float LabelGap = 3f;               // icon <-> label, in label (text) units
-    private const float InsideBuffer = 2f;           // margin to the minimap border before the label goes below the icon, in label units
+    private const float InsideBuffer = 2f;           // margin to the minimap border before the label switches to edge placement, in label units
     private const float PlacementHysteresis = 1.25f; // edge placement switches between horizontal/vertical only past ~51°/39°
     private const float FallbackClampFactor = 0.84f; // edge icon distance / reported radius, observed in game
 
@@ -34,8 +34,8 @@ internal static class DistanceLabels
         public int ShownValue = int.MinValue;
         public Vector2 HalfSize;
         public Placement Placement;
-        // Largest visible icon extent seen so far (world units), per parent: the icon sprite pulses,
-        // and the edge parent may scale icons differently.
+        // Largest visible icon extent seen so far (world units), per parent: the icon sprite pulses, and the edge
+        // parent may scale icons differently.
         public Vector2 MaxIconHalfInside;
         public Vector2 MaxIconHalfEdge;
     }
@@ -157,9 +157,9 @@ internal static class DistanceLabels
     }
 
     /// <summary>
-    /// Below the icon if icon and label fit completely inside the visible minimap circle; otherwise
-    /// (icon at or near the border) directly next to the icon on the side facing the center:
-    /// left/right at the side borders, below/above at the top/bottom border.
+    /// Above the icon if icon and label fit completely inside the visible minimap circle; otherwise (icon at or near
+    /// the border) directly next to the icon on the side facing the center: left/right at the side borders,
+    /// below/above at the top/bottom border.
     /// Everything is computed in world (= screen) space, so rotated or mirrored parents don't matter.
     /// </summary>
     private static void Place(Label label, GameObject icon, WorldMapIconHelper helper)
@@ -205,8 +205,8 @@ internal static class DistanceLabels
     }
 
     /// <summary>
-    /// Visible minimap circle in world space: the minimap mask image. The center passed to RefreshEdgeIcons
-    /// is not the visual center (the player isn't always centered), so it is only a fallback.
+    /// Visible minimap circle in world space: the minimap mask image. The center passed to RefreshEdgeIcons is not the
+    /// visual center (the player isn't always centered), so it is only a fallback.
     /// </summary>
     private static bool TryGetMinimapCircle(WorldMapIconHelper helper, RectTransform edgeParent,
         bool onEdge, Vector2 iconCenter, out Vector2 center, out float radius)
@@ -259,9 +259,9 @@ internal static class DistanceLabels
     }
 
     /// <summary>
-    /// Side of an icon at the minimap border that faces the center: left/right for icons on the left/right
-    /// part of the circle, below/above for icons at the top/bottom. Hysteresis keeps the previous
-    /// placement near the 45° boundaries so the label doesn't flicker.
+    /// Side of an icon at the minimap border that faces the center: left/right for icons on the left/right part of the
+    /// circle, below/above for icons at the top/bottom. Hysteresis keeps the previous placement near the 45° boundaries
+    /// so the label doesn't flicker.
     /// </summary>
     private static Placement EdgePlacement(Placement previous, Vector2 toCenter)
     {
@@ -291,8 +291,8 @@ internal static class DistanceLabels
     }
 
     /// <summary>
-    /// Half extents (world units) of the visible icon images, as the maximum seen so far, so the pulsing
-    /// sprite animation doesn't move the label. The icon RectTransform can be much larger than the sprite.
+    /// Half extents (world units) of the visible icon images, as the maximum seen so far, so the pulsing sprite
+    /// animation doesn't move the label. The icon RectTransform can be much larger than the sprite.
     /// </summary>
     private static Vector2 GetIconHalf(Label label, RectTransform iconRT, bool onEdge)
     {

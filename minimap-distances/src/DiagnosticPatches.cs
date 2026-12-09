@@ -11,8 +11,8 @@ using Il2CppGuid = Il2CppSystem.Guid;
 namespace MinimapDistances;
 
 /// <summary>
-/// Temporary logging hooks to verify assumptions about the minimap at runtime
-/// (open questions in the research notes). Read-only; enabled via config "Debug.DiagnosticLogging".
+/// Optional logging of minimap internals (helper instances, call rates, map objects, edge icons), useful when a game
+/// update breaks the mod. Read-only; enabled via config "Debug.DiagnosticLogging".
 /// </summary>
 [HarmonyPatch(typeof(WorldMapIconHelper))]
 internal static class DiagnosticPatches
