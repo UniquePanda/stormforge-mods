@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RobotoGames.Maps;
 using RobotoGames.Parity.Engine;
 
-namespace WaypointDistance;
+namespace MinimapDistances;
 
 /// <summary>
 /// Looks up world positions of map objects (markers, waypoints, pings, POIs).

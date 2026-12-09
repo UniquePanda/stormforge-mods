@@ -8,7 +8,7 @@ using UnityEngine;
 using BVector3 = BulletSharp.Math.Vector3;
 using Il2CppGuid = Il2CppSystem.Guid;
 
-namespace WaypointDistance;
+namespace MinimapDistances;
 
 /// <summary>
 /// Temporary logging hooks to verify assumptions about the minimap at runtime

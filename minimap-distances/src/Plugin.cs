@@ -4,14 +4,14 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 
-namespace WaypointDistance;
+namespace MinimapDistances;
 
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
 [BepInProcess("Stormforge.exe")]
 public class Plugin : BasePlugin
 {
-    public const string PluginGuid = "uniquepanda.stormforge.waypointdistance";
-    public const string PluginName = "Waypoint Distance";
+    public const string PluginGuid = "uniquepanda.stormforge.minimapdistances";
+    public const string PluginName = "Minimap Distances";
     public const string PluginVersion = "1.0.0";
 
     internal static ManualLogSource Logger { get; private set; }

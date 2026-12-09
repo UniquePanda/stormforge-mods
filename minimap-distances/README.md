@@ -1,4 +1,4 @@
-# Waypoint Distance
+# Minimap Distances
 
 AI disclaimer: Claude Code is used in developing this mod. See section **AI Usage** below.
 
@@ -19,16 +19,16 @@ A [BepInEx 6](https://github.com/BepInEx/BepInEx) (IL2CPP) mod for [Stormforge](
 ## Installation
 
 1. Install the BepInEx Pack for Stormforge and start the game once.
-2. Extract `WaypointDistance-<version>.zip` into the game folder, next to `Stormforge.exe`.
-   The DLL ends up in `BepInEx/plugins/WaypointDistance/`.
-3. Start the game. `BepInEx/LogOutput.log` should contain `Waypoint Distance <version> loaded`.
+2. Extract `MinimapDistances-<version>.zip` into the game folder, next to `Stormforge.exe`.
+   The DLL ends up in `BepInEx/plugins/MinimapDistances/`.
+3. Start the game. `BepInEx/LogOutput.log` should contain `Minimap Distances <version> loaded`.
 
-To uninstall, delete the folder `BepInEx/plugins/WaypointDistance/`
-(and optionally `BepInEx/config/uniquepanda.stormforge.waypointdistance.cfg`).
+To uninstall, delete the folder `BepInEx/plugins/MinimapDistances/`
+(and optionally `BepInEx/config/uniquepanda.stormforge.minimapdistances.cfg`).
 
 ## Configuration
 
-`BepInEx/config/uniquepanda.stormforge.waypointdistance.cfg` (created on the first start):
+`BepInEx/config/uniquepanda.stormforge.minimapdistances.cfg` (created on the first start):
 
 | Section | Setting | Default | Description |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Requirements: .NET SDK 6 or newer, and a Stormforge game folder with the BepInEx
 (the build references `BepInEx/core` and the generated `BepInEx/interop` assemblies).
 
 ```bash
-dotnet build -c Release                                   # builds and copies the DLL to BepInEx/plugins/WaypointDistance/
+dotnet build -c Release                                   # builds and copies the DLL to BepInEx/plugins/MinimapDistances/
 dotnet build -c Release -p:StormforgeDir=/path/to/Stormforge
 dotnet build -c Release -p:DeployPlugin=false             # build only
 ./package.sh                                              # release ZIP in dist/

@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using BVector3 = BulletSharp.Math.Vector3;
 
-namespace WaypointDistance;
+namespace MinimapDistances;
 
 /// <summary>
 /// Shows the distance to the player next to minimap icons (by default only waypoints and pings).
@@ -19,7 +19,7 @@ namespace WaypointDistance;
 [HarmonyPatch(typeof(WorldMapIconHelper))]
 internal static class DistanceLabels
 {
-    private const string LabelName = "WaypointDistanceLabel";
+    private const string LabelName = "MinimapDistancesLabel";
     private const int MaxErrorLogs = 10;
     private const float LabelGap = 3f;               // icon <-> label, in label (text) units
     private const float InsideBuffer = 2f;           // margin to the minimap border before the label goes below the icon, in label units

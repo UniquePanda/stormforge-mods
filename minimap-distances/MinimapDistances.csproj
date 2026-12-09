@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>WaypointDistance</AssemblyName>
-    <RootNamespace>WaypointDistance</RootNamespace>
+    <AssemblyName>MinimapDistances</AssemblyName>
+    <RootNamespace>MinimapDistances</RootNamespace>
     <Version>1.0.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
@@ -22,7 +22,7 @@
     <StormforgeDir Condition="'$(StormforgeDir)' == '' And Exists('$(MSBuildThisFileDirectory)../stormforge/BepInEx')">$(MSBuildThisFileDirectory)../stormforge</StormforgeDir>
     <StormforgeDir Condition="'$(StormforgeDir)' == ''">/mnt/c/Program Files (x86)/Steam/steamapps/common/Stormforge</StormforgeDir>
     <BepInExDir>$(StormforgeDir)/BepInEx</BepInExDir>
-    <PluginDeployDir>$(BepInExDir)/plugins/WaypointDistance</PluginDeployDir>
+    <PluginDeployDir>$(BepInExDir)/plugins/MinimapDistances</PluginDeployDir>
   </PropertyGroup>
 
   <ItemGroup>
