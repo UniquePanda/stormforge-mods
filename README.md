@@ -4,7 +4,7 @@ BepInEx 6 (IL2CPP) code mods for [Stormforge](https://store.steampowered.com/app
 
 | Mod | Description | Status |
 |---|---|---|
-| [waypoint-distance](waypoint-distance/) | Shows the distance to waypoints/markers on the minimap | in development |
+| [waypoint-distance](waypoint-distance/) | Shows the distance to waypoints/markers on the minimap | 1.0.0 |
 
 ## Requirements
 

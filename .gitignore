@@ -19,3 +19,8 @@ obj/
 *.user
 .vs/
 .idea/
+
+# Release output and Nexus page drafts
+build/
+dist/
+nexus/
