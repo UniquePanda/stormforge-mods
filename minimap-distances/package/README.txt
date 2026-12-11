@@ -6,7 +6,9 @@ This mod never changes game state. It only shows the distance information.
 
 Requirements
 ------------
-- BepInEx Pack for Stormforge (https://github.com/UniquePanda/stormforge-bepinex-pack)
+- BepInEx Pack for Stormforge
+  https://www.nexusmods.com/stormforge/mods/1
+  https://github.com/UniquePanda/stormforge-bepinex-pack
 
 Installation
 ------------
@@ -28,6 +30,9 @@ BepInEx/config/uniquepanda.stormforge.minimapdistances.cfg (created on the first
 - General.OnlyPingsAndWaypoints (true): If false, every visible minimap icon is labeled.
 - General.HorizontalOnly (true): Ignore height differences.
 - Display.FontSize (13): Label font size, applies after a restart.
+
+Nexus Mods page:
+https://www.nexusmods.com/stormforge/mods/2
 
 Source and issue tracker:
 https://github.com/UniquePanda/stormforge-mods

@@ -9,4 +9,5 @@ BepInEx 6 (IL2CPP) code mods for [Stormforge](https://store.steampowered.com/app
 ## Requirements
 
 BepInEx 6 bleeding edge does not run on Stormforge out of the box (Unity 6000.3).
-See the separate BepInEx pack repository for the required fixes.
+All mods here need the BepInEx Pack for Stormforge, which contains the required fixes:
+[Nexus Mods](https://www.nexusmods.com/stormforge/mods/1), [GitHub](https://github.com/UniquePanda/stormforge-bepinex-pack).

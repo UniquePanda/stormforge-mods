@@ -14,12 +14,14 @@ A [BepInEx 6](https://github.com/BepInEx/BepInEx) (IL2CPP) mod for [Stormforge](
 ## Requirements
 
 - Stormforge
-- [BepInEx Pack for Stormforge](https://github.com/UniquePanda/stormforge-bepinex-pack)
+- BepInEx Pack for Stormforge ([Nexus Mods](https://www.nexusmods.com/stormforge/mods/1), [GitHub](https://github.com/UniquePanda/stormforge-bepinex-pack))
 
 ## Installation
 
 1. Install the BepInEx Pack for Stormforge and start the game once.
-2. Extract `MinimapDistances-<version>.zip` into the game folder, next to `Stormforge.exe`.
+2. Download `MinimapDistances-<version>.zip` from [Nexus Mods](https://www.nexusmods.com/stormforge/mods/2)
+   or the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
+   and extract it into the game folder, next to `Stormforge.exe`.
    The DLL ends up in `BepInEx/plugins/MinimapDistances/`.
 3. Start the game. `BepInEx/LogOutput.log` should contain `Minimap Distances <version> loaded`.
 
