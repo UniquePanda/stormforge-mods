@@ -1,0 +1,7 @@
+{
+  "name": "Stormforge",
+  "author": "UniquePanda",
+  "version": "1.0.0",
+  "description": "Vortex support for Stormforge: installs the BepInEx Pack for Stormforge and BepInEx mods.",
+  "gameId": 11468
+}

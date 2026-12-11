@@ -1,0 +1,6 @@
+BepInEx/
+BepInEx/plugins/
+BepInEx/plugins/MinimapDistances/
+BepInEx/plugins/MinimapDistances/MinimapDistances.dll
+BepInEx/plugins/MinimapDistances/LICENSE.txt
+BepInEx/plugins/MinimapDistances/README.txt

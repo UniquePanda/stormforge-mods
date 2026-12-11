@@ -4,6 +4,7 @@ BepInEx 6 (IL2CPP) code mods for [Stormforge](https://store.steampowered.com/app
 
 | Mod | Description | Status |
 |---|---|---|
+| [vortex-extension](vortex-extension/) | Vortex support for Stormforge: installs the BepInEx Pack for Stormforge and BepInEx mods | 1.0.0 |
 | [minimap-distances](minimap-distances/) | Shows the distance to waypoints and pings on the minimap | 1.0.0 |
 
 ## Requirements
