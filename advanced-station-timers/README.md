@@ -18,7 +18,8 @@ A [BepInEx 6](https://github.com/BepInEx/BepInEx) (IL2CPP) mod for [Stormforge](
 ## Installation
 
 1. Install the BepInEx Pack for Stormforge and start the game once.
-2. Download `AdvancedStationTimers-<version>.zip` from the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
+2. Download `AdvancedStationTimers-<version>.zip` from [Nexus Mods](https://www.nexusmods.com/stormforge/mods/3)
+   or the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
    and extract it into the game folder, next to `Stormforge.exe`.
    The DLL ends up in `BepInEx/plugins/AdvancedStationTimers/`.
 3. Start the game. `BepInEx/LogOutput.log` should contain `Advanced Station Timers <version> loaded`.

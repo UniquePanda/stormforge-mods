@@ -34,6 +34,9 @@ BepInEx/config/uniquepanda.stormforge.advancedstationtimers.cfg (created on the 
 - Display.LowFuelColor (#FF8C40): Color of the fuel total when the fuel is not enough.
   Only relevant if General.WarnLowFuel is enabled.
 
+Nexus Mods page:
+https://www.nexusmods.com/stormforge/mods/3
+
 Source and issue tracker:
 https://github.com/UniquePanda/stormforge-mods
 
