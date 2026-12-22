@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RobotoGames.Maps;
 using RobotoGames.Parity.Engine;
+using StormforgeMods.Shared;
 
 namespace MinimapDistances;
 
@@ -52,17 +53,6 @@ internal static class MapObjectPositions
         return x != 0f || z != 0f;
     }
 
-    private static SharedMapObjectPositionComponent Scan(ParityGameObject pgo)
-    {
-        var components = pgo?._components;
-        if (components == null)
-            return null;
-        for (int i = 0; i < components.Count; i++)
-        {
-            var component = components[i]?.TryCast<SharedMapObjectPositionComponent>();
-            if (component != null)
-                return component;
-        }
-        return null;
-    }
+    private static SharedMapObjectPositionComponent Scan(ParityGameObject pgo) =>
+        ParityComponents.Find<SharedMapObjectPositionComponent>(pgo);
 }

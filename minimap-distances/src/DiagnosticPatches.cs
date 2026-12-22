@@ -4,6 +4,7 @@ using HarmonyLib;
 using RobotoGames.Parity.Engine;
 using RobotoGames.Maps;
 using RobotoGames.Parity;
+using StormforgeMods.Shared;
 using UnityEngine;
 using BVector3 = BulletSharp.Math.Vector3;
 using Il2CppGuid = Il2CppSystem.Guid;
@@ -265,20 +266,9 @@ internal static class DiagnosticPatches
     {
         if (!DumpedObjects.Add(id.ToString()))
             return;
-        Plugin.Logger.LogInfo($"[diag] components of '{pgo.name}' [{id.ToString()}]: {ComponentList(pgo)}");
+        Plugin.Logger.LogInfo($"[diag] components of '{pgo.name}' [{id.ToString()}]: {ParityComponents.Describe(pgo)}");
         var parent = pgo.parentGameObject;
-        Plugin.Logger.LogInfo($"[diag]   parent: {(parent != null ? $"'{parent.name}': {ComponentList(parent)}" : "none")}");
-    }
-
-    private static string ComponentList(ParityGameObject pgo)
-    {
-        var components = pgo._components;
-        if (components == null)
-            return "(no list)";
-        var names = new List<string>();
-        for (int i = 0; i < components.Count; i++)
-            names.Add(components[i] != null ? components[i].GetIl2CppType().FullName : "null");
-        return string.Join(", ", names);
+        Plugin.Logger.LogInfo($"[diag]   parent: {(parent != null ? $"'{parent.name}': {ParityComponents.Describe(parent)}" : "none")}");
     }
 
     private static string NameOf(UnityEngine.Object obj) => obj != null ? obj.name : "null";

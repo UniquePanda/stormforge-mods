@@ -35,6 +35,11 @@
     <Reference Include="$(BepInExDir)/interop/*.dll" Private="false" />
   </ItemGroup>
 
+  <!-- Shared source of all mods in this repo, compiled into each DLL (no runtime dependency between mods) -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../shared/**/*.cs" Link="shared/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(BepInExDir)/core/BepInEx.Core.dll')"
            Text="BepInEx not found in '$(StormforgeDir)'. Set -p:StormforgeDir=... to the Stormforge game folder." />

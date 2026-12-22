@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
+using StormforgeMods.Shared;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -74,14 +74,14 @@ internal static class TotalRows
 
     private static Row Create(GameObject container, TMP_Text gameText)
     {
-        var textPath = GetRelativePath(container.transform, gameText.transform);
+        var textPath = UiClone.GetRelativePath(container.transform, gameText.transform);
         if (textPath == null)
         {
             Plugin.Logger.LogWarning($"Time text '{gameText.name}' is not inside container '{container.name}', no total shown");
             return null;
         }
 
-        var clone = CloneWithoutGameScripts(container);
+        var clone = UiClone.CloneWithoutGameScripts(container, RowName);
         var cloneText = (textPath.Length == 0 ? clone.transform : clone.transform.Find(textPath))?.GetComponent<TMP_Text>();
         if (cloneText == null)
         {
@@ -116,42 +116,9 @@ internal static class TotalRows
 
         var row = new Row { Root = clone, Text = cloneText };
         if (Plugin.DiagnosticLogging.Value)
-            Plugin.Logger.LogInfo($"[Diag] Total row created for '{container.name}':\n{DescribeHierarchy(container.transform, 1)}");
+            Plugin.Logger.LogInfo($"[Diag] Total row created for '{container.name}':\n{UiClone.DescribeHierarchy(container.transform)}");
 
         return row;
-    }
-
-    /// <summary>
-    /// Instantiates the container below an inactive holder, so no script of the clone runs (no Awake/OnEnable),
-    /// removes everything that is not a Unity or TextMeshPro component, then moves it next to the original.
-    /// </summary>
-    private static GameObject CloneWithoutGameScripts(GameObject source)
-    {
-        var holder = new GameObject(RowName + "Holder");
-        holder.SetActive(false);
-
-        try
-        {
-            var clone = UnityEngine.Object.Instantiate(source, holder.transform);
-            clone.name = RowName;
-
-            foreach (var component in clone.GetComponentsInChildren<Component>(true))
-            {
-                if (component == null)
-                    continue;
-
-                var ns = component.GetIl2CppType().Namespace ?? string.Empty;
-                if (!ns.StartsWith("UnityEngine", StringComparison.Ordinal) && !ns.StartsWith("TMPro", StringComparison.Ordinal))
-                    UnityEngine.Object.DestroyImmediate(component);
-            }
-
-            clone.transform.SetParent(source.transform.parent, false);
-            return clone;
-        }
-        finally
-        {
-            UnityEngine.Object.Destroy(holder);
-        }
     }
 
     /// <summary>The clock icon: the first image of the row that is not part of the time text.</summary>
@@ -161,23 +128,6 @@ internal static class TotalRows
         {
             if (image != null && !image.transform.IsChildOf(text.transform))
                 return image;
-        }
-
-        return null;
-    }
-
-    private static string GetRelativePath(Transform root, Transform target)
-    {
-        var parts = new List<string>();
-        for (var t = target; t != null; t = t.parent)
-        {
-            if (t == root)
-            {
-                parts.Reverse();
-                return string.Join("/", parts);
-            }
-
-            parts.Add(t.name);
         }
 
         return null;
@@ -194,28 +144,5 @@ internal static class TotalRows
 
         foreach (var key in StaleRows)
             Rows.Remove(key);
-    }
-
-    private static string DescribeHierarchy(Transform t, int depth)
-    {
-        var sb = new StringBuilder();
-        var rect = t.TryCast<RectTransform>();
-        sb.Append(new string(' ', depth * 2)).Append(t.name).Append(t.gameObject.activeSelf ? "" : " (inactive)");
-        if (rect != null)
-            sb.Append($" rect={rect.rect.width:F0}x{rect.rect.height:F0} pos={rect.anchoredPosition} pivot={rect.pivot}");
-
-        sb.Append(" [");
-        foreach (var component in t.GetComponents<Component>())
-        {
-            if (component != null)
-                sb.Append(component.GetIl2CppType().Name).Append(' ');
-        }
-
-        sb.Append(']');
-
-        for (var i = 0; i < t.childCount; i++)
-            sb.Append('\n').Append(DescribeHierarchy(t.GetChild(i), depth + 1));
-
-        return sb.ToString();
     }
 }

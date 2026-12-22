@@ -8,6 +8,11 @@ BepInEx 6 (IL2CPP) code mods for [Stormforge](https://store.steampowered.com/app
 | [minimap-distances](minimap-distances/) | Shows the distance to waypoints and pings on the minimap | 1.0.0 |
 | [advanced-station-timers](advanced-station-timers/) | Shows the total remaining processing and fuel time in station dialogs | 1.0.0 |
 
+## Shared code
+
+[shared/](shared/) contains helper code used by several mods (UI cloning, component lookup, toasts, game language).
+It is compiled into each mod's own DLL, so the mods do not depend on each other at runtime.
+
 ## Requirements
 
 BepInEx 6 bleeding edge does not run on Stormforge out of the box (Unity 6000.3).
