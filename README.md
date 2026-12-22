@@ -7,6 +7,7 @@ BepInEx 6 (IL2CPP) code mods for [Stormforge](https://store.steampowered.com/app
 | [vortex-extension](vortex-extension/) | Vortex support for Stormforge: installs the BepInEx Pack for Stormforge and BepInEx mods | 1.0.0 |
 | [minimap-distances](minimap-distances/) | Shows the distance to waypoints and pings on the minimap | 1.0.0 |
 | [advanced-station-timers](advanced-station-timers/) | Shows the total remaining processing and fuel time in station dialogs | 1.0.0 |
+| [pull-build-materials](pull-build-materials/) | Adds a "Pull materials" button to the build menu that moves the materials from nearby chests into the inventory | 1.0.0 |
 
 ## Shared code
 
