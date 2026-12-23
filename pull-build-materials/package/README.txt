@@ -35,6 +35,9 @@ BepInEx/config/uniquepanda.stormforge.pullbuildmaterials.cfg (created on the fir
 - Display.ShowToasts (true): Show a short message with the result after pulling.
 - Display.ButtonLabel (empty): Text of the button. Empty: automatic, in the game's language.
 
+Nexus Mods page:
+https://www.nexusmods.com/stormforge/mods/4
+
 Source and issue tracker:
 https://github.com/UniquePanda/stormforge-mods
 

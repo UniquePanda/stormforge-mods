@@ -24,7 +24,8 @@ game sends when you move a split stack from a chest into your inventory, so the 
 ## Installation
 
 1. Install the BepInEx Pack for Stormforge and start the game once.
-2. Download `PullBuildMaterials-<version>.zip` from the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
+2. Download `PullBuildMaterials-<version>.zip` from [Nexus Mods](https://www.nexusmods.com/stormforge/mods/4)
+   or the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
    and extract it into the game folder, next to `Stormforge.exe`.
    The DLL ends up in `BepInEx/plugins/PullBuildMaterials/`.
 3. Start the game. `BepInEx/LogOutput.log` should contain `Pull Build Materials <version> loaded`.
