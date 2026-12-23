@@ -13,7 +13,7 @@ public class Plugin : BasePlugin
 {
     public const string PluginGuid = "uniquepanda.stormforge.modsettingsmenu";
     public const string PluginName = "Mod Settings Menu";
-    public const string PluginVersion = "0.1.0";
+    public const string PluginVersion = "1.0.0";
 
     internal static ManualLogSource Logger { get; private set; }
 
