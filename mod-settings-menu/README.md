@@ -23,7 +23,8 @@ The game's own settings are not touched.
 ## Installation
 
 1. Install the BepInEx Pack for Stormforge and start the game once.
-2. Download `ModSettingsMenu-<version>.zip` from the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
+2. Download `ModSettingsMenu-<version>.zip` from [Nexus Mods](https://www.nexusmods.com/stormforge/mods/5)
+   or the [GitHub releases](https://github.com/UniquePanda/stormforge-mods/releases)
    and extract it into the game folder, next to `Stormforge.exe`.
    The DLL ends up in `BepInEx/plugins/ModSettingsMenu/`.
 3. Start the game. `BepInEx/LogOutput.log` should contain `Mod Settings Menu <version> loaded`.

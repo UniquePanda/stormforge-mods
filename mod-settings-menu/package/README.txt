@@ -24,6 +24,9 @@ Uninstallation
 Delete the folder BepInEx/plugins/ModSettingsMenu/ (and optionally
 BepInEx/config/uniquepanda.stormforge.modsettingsmenu.cfg).
 
+Nexus Mods page:
+https://www.nexusmods.com/stormforge/mods/5
+
 Source and issue tracker:
 https://github.com/UniquePanda/stormforge-mods
 
